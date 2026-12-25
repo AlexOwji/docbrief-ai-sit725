@@ -15,5 +15,3 @@ efficiently after code changes.
 
 Testing improves software reliability, although it
 cannot guarantee that an application has no defects.
-
-
