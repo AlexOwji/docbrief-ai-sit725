@@ -1,0 +1,20 @@
+﻿Journal Article: Study Habits and Quiz Recall
+(Synthetic example for software testing)
+
+Abstract:
+A small classroom study compared practice quizzes with
+rereading notes as study methods.
+
+Twenty students participated. Ten completed practice quizzes,
+while ten reread their notes.
+
+On an immediate recall test, the practice-quiz group scored
+an average of 8 out of 10, compared with 6 out of 10
+for the rereading group.
+
+Participants were not randomly assigned and prior knowledge
+was not measured.
+
+The researchers concluded that the results were preliminary.
+A larger randomised study would be needed before drawing
+strong conclusions.
