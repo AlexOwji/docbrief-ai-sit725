@@ -19,3 +19,7 @@ export interface AnalyseResponse {
     keywords: string[];
     category: DocumentCategory;
 }
+
+export interface AnalyseErrorResponse {
+    error: string;
+}
