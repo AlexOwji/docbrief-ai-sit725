@@ -21,7 +21,7 @@ console.log("Test document:", fixture);
 
 const prompt = template.replace(
     "{{DOCUMENT_TEXT}}",
-    document
+    () =>document
 );
 
 const response = await fetch(
