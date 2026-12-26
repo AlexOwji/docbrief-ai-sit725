@@ -27,7 +27,7 @@ export async function generateAnalysis(
 
     const prompt = template.replace(
         "{{DOCUMENT_TEXT}}",
-        documentText
+        () => documentText
     );
 
     const response = await fetch(
