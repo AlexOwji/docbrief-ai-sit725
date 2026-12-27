@@ -1,0 +1,17 @@
+﻿Lecture Notes: Introduction to Software Testing
+
+Software testing is used to identify defects and verify
+that a software application behaves as expected.
+
+Unit testing checks individual functions or components.
+
+Integration testing verifies that different components
+work correctly together.
+
+System testing evaluates the complete application.
+
+Automated testing allows developers to repeat tests
+efficiently after code changes.
+
+Testing improves software reliability, although it
+cannot guarantee that an application has no defects.

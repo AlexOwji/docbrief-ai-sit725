@@ -1,0 +1,21 @@
+﻿Assignment Brief: Book Library Web Application
+
+Objective:
+Develop a simple web application that manages a collection
+of books.
+
+Requirements:
+1. Create a frontend interface displaying available books.
+2. Implement a backend API using Node.js.
+3. Store book information in a database.
+4. Allow users to add and delete book records.
+5. Validate input and display meaningful error messages.
+6. Test the main application functionality.
+
+Submission:
+Submit a GitHub repository containing source code and a README.
+Provide a short demonstration of the working application.
+
+Assessment:
+The application will be assessed on functionality, code
+organisation, testing and documentation.
