@@ -19,7 +19,8 @@ Example:
 }
 
 Rules:
-- text must be a non-empty string.
+- text must be a string containing at least one non-whitespace character.
+- Empty or whitespace-only text must return HTTP 400.
 - Maximum accepted text length: 20,000 characters.
 - Input validation occurs on the server.
 
@@ -55,20 +56,44 @@ Permitted categories:
 - Textbook chapter
 - Other
 
+
 ## Error Response
 
+The API returns a JSON object containing an error message.
+
+Example: Empty or whitespace-only text (HTTP 400)
+
+```json
+{
+  "error": "Text must not be empty."
+}
+```
+
+Example: Text exceeds 20,000 characters (HTTP 400)
+
+```json
+{
+  "error": "Text must be 20,000 characters or fewer."
+}
+```
+
+Example: Invalid AI response (HTTP 502)
+
+```json
 {
   "error": "Unable to generate a valid analysis."
 }
+```
 
-Proposed HTTP status codes:
+HTTP status codes:
 - 400: Invalid document text
 - 502: Invalid response or failure from the AI service
 - 504: AI service timeout
 
+
 ## Important Behaviour
 
-- Ollama Cloud is called only from the server.
+- Groq Cloud is called only from the server.
 - API credentials must never be sent to the browser.
 - The AI output is a draft requiring user review.
 - Generating an analysis does not automatically save it.
