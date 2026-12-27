@@ -8,6 +8,15 @@ DocBrief AI is a web application intended to help students summarise and organis
 
 The focus is on **reviewable AI output**, not automatic acceptance of generated content. The original source should remain available for checking.
 
+## Team
+
+- Alex Owji
+- Mohammad Zoubai
+- Tom Borg
+- Oliver Jenkins
+- Tannaz Shirzadi
+- Neo Bui
+
 ## Planned MVP
 
 - Paste document text and submit it for analysis.
@@ -18,27 +27,58 @@ The focus is on **reviewable AI output**, not automatic acceptance of generated 
 
 Out of scope for the initial MVP: OCR of scanned PDFs, RAG/chatbot functionality, document sharing and multi-user collaboration. Enhancements are subject to the agreed SRS and sprint backlog.
 
-## Proposed technology
+## Technology
 
-- **Frontend and backend:** Next.js (JavaScript, including server-side API routes)
-- **Database:** PostgreSQL; Prisma proposed for database access
-- **AI service:** Ollama Cloud API (called from the server, not directly from the browser)
-- **Demo:** Local development environment; Docker-based demonstration is proposed, subject to implementation and team agreement
+- **Frontend and backend:** Next.js with TypeScript (App Router and server-side API routes)
+- **Database (planned):** PostgreSQL with Prisma
+- **AI service (planned):** Groq Cloud API, called only from the server
+- **Demo:** Local development environment; Docker Compose is optional
 
 Refer to the group's SRS and Trello board for the authoritative requirements, task allocation and current scope.
 
 ## Getting started
 
-Clone the repository:
+You need [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) 22.18 or later.
 
 ```bash
 git clone https://github.com/AlexOwji/docbrief-ai-sit725.git
 cd docbrief-ai-sit725
+npm install
+npm run dev
 ```
 
-**Project status:** Repository setup only. The Next.js application has not been bootstrapped yet. Installation and run commands will be documented here after the application skeleton is added.
+Open http://localhost:3000 to view the app.
 
-Do not commit API keys, database passwords or real user documents. Use environment variables for secrets. An `.env.example` file with names only (no real values) can be added when the service configuration is defined.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Run the app locally and reload when files change |
+| `npm run lint` | Check the code for common problems |
+| `npm run build` | Check types and create a production build |
+| `npm start` | Run the production build |
+
+### Environment variables
+
+The starter app doesn't need any. Once `.env.example` is added, copy it to `.env.local` and fill in your own values. Never commit API keys, database passwords or real user documents.
+
+## Project structure
+
+Folders marked "planned" are added by the task that needs them.
+
+| Location | Purpose |
+|---|---|
+| `src/app/` | Pages, shared layout and global styles |
+| `src/app/api/` (planned) | API routes: receive requests and return responses |
+| `src/app/library/` (planned) | Library and saved-analysis pages |
+| `src/components/` | Reusable interface components |
+| `src/services/` | Main application logic, called by the API routes |
+| `src/lib/` (planned) | Integrations such as the AI client, database client and PDF extraction |
+| `prisma/` (planned) | Database schema and migrations |
+| `prompts/` (planned) | AI prompt templates |
+| `scripts/` (planned) | Development and test scripts |
+| `tests/` (planned) | Automated tests and sample documents |
+| `docs/` (planned) | API contract, diagrams and test results |
+
+Keep API routes small: a route checks the request, calls a service and returns the response. Services contain the main logic and use `src/lib/` to reach the AI service or database.
 
 ## Team GitHub workflow
 
