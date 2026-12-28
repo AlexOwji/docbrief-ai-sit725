@@ -58,7 +58,7 @@ Open http://localhost:3000 to view the app.
 
 ### Environment variables
 
-The starter app doesn't need any. Once `.env.example` is added, copy it to `.env.local` and fill in your own values. Never commit API keys, database passwords or real user documents.
+Copy `.env.example` to `.env.local` and fill in your own values. The starter page runs without them, but the AI features need a Groq API key. Never commit API keys, database passwords or real user documents.
 
 ## Project structure
 
@@ -71,14 +71,26 @@ Folders marked "planned" are added by the task that needs them.
 | `src/app/library/` (planned) | Library and saved-analysis pages |
 | `src/components/` | Reusable interface components |
 | `src/services/` | Main application logic, called by the API routes |
-| `src/lib/` (planned) | Integrations such as the AI client, database client and PDF extraction |
+| `src/lib/` | Integrations such as the AI client, database client and PDF extraction |
 | `prisma/` (planned) | Database schema and migrations |
-| `prompts/` (planned) | AI prompt templates |
-| `scripts/` (planned) | Development and test scripts |
-| `tests/` (planned) | Automated tests and sample documents |
-| `docs/` (planned) | API contract, diagrams and test results |
+| `prompts/` | AI prompt templates |
+| `scripts/` | Development and test scripts |
+| `tests/` | Automated tests and sample documents |
+| `docs/` | API contract, diagrams and test results |
 
 Keep API routes small: a route checks the request, calls a service and returns the response. Services contain the main logic and use `src/lib/` to reach the AI service or database.
+
+## Architecture
+
+![DocBrief AI architecture diagram showing how the browser, Next.js server, Groq API and PostgreSQL work together](docs/architecture.png)
+
+This is the planned design for the MVP:
+
+- **Analyse:** the server checks the text, sends it to Groq and returns a checked result for the user to review. Errors are shown to the user and nothing is saved.
+- **Save and library:** approved analyses are stored in PostgreSQL through Prisma.
+- **Upload (Sprint 2):** text is extracted from a PDF, then follows the same analyse steps.
+
+Only the server talks to Groq and the database, so API keys and passwords never reach the browser. To update the diagram, open `docs/architecture.drawio` in [draw.io](https://app.diagrams.net) and export it again as `docs/architecture.png`.
 
 ## Team GitHub workflow
 
