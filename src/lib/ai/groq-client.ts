@@ -51,7 +51,9 @@ export async function generateAnalysis(
                 },
                 stream: false
             }),
-            signal: AbortSignal.timeout(120000)
+            signal: AbortSignal.timeout(
+                Number(process.env.GROQ_TIMEOUT_MS) || 120000
+            )
         }
     );
 
