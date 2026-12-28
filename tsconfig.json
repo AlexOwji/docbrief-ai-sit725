@@ -7,6 +7,11 @@
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
+    // Only allow TypeScript syntax that can simply be deleted to get plain
+    // JavaScript (no enums, namespaces or constructor parameter properties).
+    // Our tests run .ts files directly with Node's built-in type stripping,
+    // which fails on anything else, so this catches problems while coding.
+    "erasableSyntaxOnly": true,
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
