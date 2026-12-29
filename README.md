@@ -49,34 +49,68 @@ npm run dev
 
 Open http://localhost:3000 to view the app.
 
-| Command | Purpose |
-|---|---|
-| `npm run dev` | Run the app locally and reload when files change |
-| `npm run lint` | Check the code for common problems |
-| `npm run build` | Check types and create a production build |
-| `npm start` | Run the production build |
+| Command         | Purpose                                          |
+| --------------- | ------------------------------------------------ |
+| `npm run dev`   | Run the app locally and reload when files change |
+| `npm run lint`  | Check the code for common problems               |
+| `npm run build` | Check types and create a production build        |
+| `npm start`     | Run the production build                         |
 
 ### Environment variables
 
-Copy `.env.example` to `.env.local` and fill in your own values. The starter page runs without them, but the AI features need a Groq API key. Never commit API keys, database passwords or real user documents.
+Create a local environment configuration from the provided example:
+
+```bash
+cp -n .env.example .env.local
+```
+
+Open `.env.local` and configure the required values.
+
+| Variable          | Description                                   | Example/default                        |
+| ----------------- | --------------------------------------------- | -------------------------------------- |
+| `GROQ_API_KEY`    | API key required for real Groq Cloud analysis | Your own API key                       |
+| `GROQ_MODEL`      | AI model used for document summarisation      | `openai/gpt-oss-20b`                   |
+| `GROQ_BASE_URL`   | Groq OpenAI-compatible API endpoint           | `https://api.groq.com/openai/v1`       |
+| `GROQ_TIMEOUT_MS` | AI request timeout in milliseconds            | `120000`                               |
+| `DATABASE_URL`    | PostgreSQL connection string (planned)        | Configured during database integration |
+
+A Groq API key can be obtained from https://console.groq.com/keys.
+
+The starter page can run without a Groq API key, but real AI document analysis requires valid credentials.
+
+Restart the development server after changing environment settings:
+
+```bash
+npm run dev
+```
+
+#### Environment security
+
+- Keep real credentials in `.env.local`.
+- Never commit API keys, database passwords or sensitive documents.
+- Do not prefix server-side credentials with `NEXT_PUBLIC_`.
+- Commit only `.env.example` with empty or non-sensitive sample values.
+- Use permitted, non-sensitive sample documents during development and testing.
+
+PostgreSQL configuration will be enabled when the database integration is implemented.
 
 ## Project structure
 
 Folders marked "planned" are added by the task that needs them.
 
-| Location | Purpose |
-|---|---|
-| `src/app/` | Pages, shared layout and global styles |
-| `src/app/api/` (planned) | API routes: receive requests and return responses |
-| `src/app/library/` (planned) | Library and saved-analysis pages |
-| `src/components/` | Reusable interface components |
-| `src/services/` | Main application logic, called by the API routes |
-| `src/lib/` | Integrations such as the AI client, database client and PDF extraction |
-| `prisma/` (planned) | Database schema and migrations |
-| `prompts/` | AI prompt templates |
-| `scripts/` | Development and test scripts |
-| `tests/` | Automated tests and sample documents |
-| `docs/` | API contract, diagrams and test results |
+| Location                     | Purpose                                                                |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| `src/app/`                   | Pages, shared layout and global styles                                 |
+| `src/app/api/` (planned)     | API routes: receive requests and return responses                      |
+| `src/app/library/` (planned) | Library and saved-analysis pages                                       |
+| `src/components/`            | Reusable interface components                                          |
+| `src/services/`              | Main application logic, called by the API routes                       |
+| `src/lib/`                   | Integrations such as the AI client, database client and PDF extraction |
+| `prisma/` (planned)          | Database schema and migrations                                         |
+| `prompts/`                   | AI prompt templates                                                    |
+| `scripts/`                   | Development and test scripts                                           |
+| `tests/`                     | Automated tests and sample documents                                   |
+| `docs/`                      | API contract, diagrams and test results                                |
 
 Keep API routes small: a route checks the request, calls a service and returns the response. Services contain the main logic and use `src/lib/` to reach the AI service or database.
 
