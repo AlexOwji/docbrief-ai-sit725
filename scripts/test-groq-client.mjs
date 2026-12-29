@@ -1,12 +1,14 @@
 ﻿import { readFileSync } from "node:fs";
-import { generateAnalysis } from "../src/lib/ai/groq-client.ts";
+import { analyseDocument } from "../src/lib/ai/analyse-document.ts";
 
 const documentText = readFileSync(
     "tests/fixtures/sample-lecture.txt",
     "utf8"
 );
 
-const result = await generateAnalysis(documentText);
+const analysis = await analyseDocument(documentText);
 
-console.log("Groq client response:");
-console.log(result);
+console.log("Validated Groq response:");
+console.log(JSON.stringify(analysis, null, 2));
+
+console.log("\nIntegration test: PASS");
