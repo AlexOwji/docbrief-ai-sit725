@@ -8,6 +8,10 @@ coverage/
 *.tsbuildinfo
 next-env.d.ts
 
+# Prisma Client generated from prisma/schema.prisma (recreated by
+# `npm install` / `npm run db:generate`, so it is never committed)
+/src/generated/
+
 # Local secrets and environment overrides
 .env
 .env.*
