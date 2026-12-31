@@ -1,0 +1,63 @@
+# Local development database for DocBrief AI.
+#
+# This file starts a PostgreSQL server in Docker so every teammate gets the
+# same database with one command, without installing PostgreSQL themselves:
+#
+#   docker compose up -d        # start (in the background)
+#   docker compose ps           # check it is running and "healthy"
+#   docker compose down         # stop (your data is kept)
+#   docker compose down -v      # stop AND delete all data (fresh start)
+#
+# Only the database runs in Docker for now. The Next.js app still runs on your
+# machine with `npm run dev`. Running the app in Docker as well is the
+# optional Sprint 2 task "Dockerise app and PostgreSQL with Docker Compose",
+# which can extend this file.
+#
+# SECURITY: the username and password below are development-only defaults for
+# a database that is reachable only from your own computer (see "ports").
+# Never reuse them anywhere else. You can override them in a git-ignored
+# `.env` file next to this one, e.g. POSTGRES_PASSWORD=something-else.
+
+name: docbrief-ai
+
+services:
+  db:
+    # PostgreSQL 18 on Alpine Linux (a small image).
+    # 18 is the newest major version officially supported by Prisma ORM 7.
+    image: postgres:18-alpine
+    restart: unless-stopped
+
+    environment:
+      # Account and database created automatically the first time the
+      # container starts with an empty data volume.
+      POSTGRES_USER: ${POSTGRES_USER:-docbrief}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-docbrief_dev_only}
+      POSTGRES_DB: ${POSTGRES_DB:-docbrief_ai}
+
+    ports:
+      # "127.0.0.1:" means only programs on your own machine can connect, not
+      # other devices on the same Wi-Fi. Change POSTGRES_PORT if port 5432 is
+      # already used, e.g. by a Homebrew or Postgres.app installation.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+
+    volumes:
+      # Keeps the data in a named Docker volume so it survives restarts.
+      # PostgreSQL 18 images expect the volume at /var/lib/postgresql
+      # (older versions used /var/lib/postgresql/data).
+      - postgres-data:/var/lib/postgresql
+      # Scripts in this folder run once, when the database is first created.
+      # They create the extra database used by automated tests.
+      - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      # Reports "healthy" once PostgreSQL is accepting connections, so other
+      # tools can wait for it. $$ stops Compose from expanding the variables;
+      # the shell inside the container expands them instead.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  postgres-data:
