@@ -80,6 +80,7 @@ DocBrief AI stores approved analyses in PostgreSQL 18, accessed only from the se
 | `npm run db:reset` | Delete all data and re-apply every migration (asks first) |
 | `npm run db:generate` | Regenerate the Prisma client (also runs after `npm install`) |
 | `npm run db:studio` | Browse the tables in Prisma Studio |
+| `npm run test:db` | Run the database tests against the separate `docbrief_ai_test` database |
 
 After pulling changes that include new migrations, run `npm run db:deploy`.
 
