@@ -1,0 +1,11 @@
+-- Runs automatically ONCE, the first time the PostgreSQL container starts
+-- with an empty data volume (see compose.yaml).
+--
+-- Creates a second, separate database for automated tests (e.g. Playwright
+-- end-to-end tests). Tests can then reset and fill this database freely
+-- without touching the development data in "docbrief_ai".
+--
+-- If you created your Docker volume before this file existed, run
+-- `docker compose down -v` and then `docker compose up -d` to recreate it
+-- (this deletes local data).
+CREATE DATABASE docbrief_ai_test;

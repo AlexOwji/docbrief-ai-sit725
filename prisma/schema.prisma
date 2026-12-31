@@ -1,0 +1,24 @@
+// DocBrief AI database schema.
+//
+// This file describes the database tables (called "models" in Prisma).
+// Prisma uses it to:
+//   1. create migration files that change the database (npm run db:migrate)
+//   2. generate a fully typed database client for our TypeScript code
+//      (npm run db:generate, which also runs automatically after npm install)
+//
+// The connection address is NOT stored here: Prisma 7 reads it from
+// prisma.config.ts, which in turn reads DATABASE_URL from .env.local.
+//
+// Models will be added by the "Create documents table and migration" task.
+
+// Generates the Prisma Client into src/generated/prisma. That folder is
+// git-ignored: every teammate regenerates it locally from this schema.
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// Tells Prisma we are using PostgreSQL (SRS sections 2.1 and 4.1).
+datasource db {
+  provider = "postgresql"
+}

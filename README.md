@@ -38,16 +38,20 @@ Refer to the group's SRS and Trello board for the authoritative requirements, ta
 
 ## Getting started
 
-You need [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) 22.18 or later.
+You need [Git](https://git-scm.com/), [Node.js](https://nodejs.org/) 22.18 or later and [Docker Desktop](https://www.docker.com/products/docker-desktop/) (for the local PostgreSQL database).
 
 ```bash
 git clone https://github.com/AlexOwji/docbrief-ai-sit725.git
 cd docbrief-ai-sit725
-npm install
+npm install                    # also generates the Prisma database client
+cp .env.example .env.local     # local settings; never committed
+npm run db:up                  # start PostgreSQL in Docker and wait until it is ready
 npm run dev
 ```
 
-Open http://localhost:3000 to view the app.
+Open http://localhost:3000 to view the app. If port 3000 is already in use, Next.js picks another port and prints it in the terminal.
+
+To check the database connection, open http://localhost:3000/api/health/db. It should show `{"status":"ok","database":"reachable",...}`.
 
 | Command | Purpose |
 |---|---|
@@ -60,6 +64,27 @@ Open http://localhost:3000 to view the app.
 
 Copy `.env.example` to `.env.local` and fill in your own values. The starter page runs without them, but the AI features need a Groq API key. Never commit API keys, database passwords or real user documents.
 
+The `DATABASE_URL` in `.env.example` already matches the local Docker database, so it works as is. Both Next.js and the Prisma command-line tool read it from `.env.local`.
+
+### Database
+
+DocBrief AI stores approved analyses in PostgreSQL 18, accessed only from the server through Prisma ORM 7. Locally, PostgreSQL runs in Docker (see `compose.yaml`).
+
+| Command | Purpose |
+|---|---|
+| `npm run db:up` | Start the database and wait until it is ready |
+| `npm run db:down` | Stop the database (data is kept) |
+| `npm run db:status` | Show which migrations have been applied |
+| `npm run db:migrate` | Create and apply a migration after changing `prisma/schema.prisma` |
+| `npm run db:deploy` | Apply existing migrations without creating new ones (e.g. after pulling) |
+| `npm run db:reset` | Delete all data and re-apply every migration (asks first) |
+| `npm run db:generate` | Regenerate the Prisma client (also runs after `npm install`) |
+| `npm run db:studio` | Browse the tables in Prisma Studio |
+
+After pulling changes that include new migrations, run `npm run db:deploy`.
+
+See [docs/database.md](docs/database.md) for how the pieces fit together, setup without Docker and troubleshooting.
+
 ## Project structure
 
 Folders marked "planned" are added by the task that needs them.
@@ -67,12 +92,15 @@ Folders marked "planned" are added by the task that needs them.
 | Location | Purpose |
 |---|---|
 | `src/app/` | Pages, shared layout and global styles |
-| `src/app/api/` (planned) | API routes: receive requests and return responses |
+| `src/app/api/` | API routes: receive requests and return responses |
 | `src/app/library/` (planned) | Library and saved-analysis pages |
 | `src/components/` | Reusable interface components |
 | `src/services/` | Main application logic, called by the API routes |
 | `src/lib/` | Integrations such as the AI client, database client and PDF extraction |
-| `prisma/` (planned) | Database schema and migrations |
+| `src/generated/` | Prisma client generated from the schema (git-ignored, created by `npm install`) |
+| `prisma/` | Database schema and migrations |
+| `prisma.config.ts` | Prisma command-line settings (schema location, `DATABASE_URL`) |
+| `compose.yaml`, `docker/` | Local PostgreSQL database in Docker |
 | `prompts/` | AI prompt templates |
 | `scripts/` | Development and test scripts |
 | `tests/` | Automated tests and sample documents |
